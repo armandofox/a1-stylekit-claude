@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <!-- ============================================================
+         AUDIENCE1ST — LOCAL DESIGN SANDBOX  (homepage / customers#show)
+         ============================================================
+         HOW TO USE
+      ----------
+        1. Open this file in a browser directly from disk (file://).
+        2. Edit skin.css (in the same folder) to apply your styles.
+        3. Reload the browser to see changes.
+
+        In production, the organization's stylesheet is loaded from
+        a remote URL instead of the local css below.
+        ============================================================ -->
+
+    <!-- ============================================================
+         YOUR SKIN STYLESHEET — edit this file to style the site.
+         Must be last so it wins the cascade over Bootstrap.
+         ============================================================ -->
+    <link rel="stylesheet" href="default.css" />
+
+    <title>Welcome, Subscriber Terry Calvin</title>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport" />
+  </head>
+
+  <!-- body id reflects the current page/controller — useful for page-specific CSS rules -->
+  <body id="customers_show">
+
+    <div id="outer_wrapper">
+      <div class="container-fluid" id="inner_wrapper">
+
+        <!-- ============================================================
+             HEADER / BANNER
+             The organization's logo and name are typically injected here
+             via CSS (background-image on #header, or content on
+             #top_level_banner_text::before).
+             ============================================================ -->
+        <div id="header">
+          <p id="top_level_banner_text"></p>
+        </div>
+
+        <div id="page_body">
+
+          <!-- ============================================================
+               NAVIGATION TABS
+               .a1-nav       — applies to both patron and admin tab bars
+               #main-tabs    — patron-facing tabs
+               .admin_nav    — admin-only second row (hidden for patrons;
+               absent entirely on this page since we are
+               viewing as a non-admin patron)
+               .themed       — hook for theme-colour overrides on the nav area
+               ============================================================ -->
+          <div class="themed clearfix" id="themed-nav">
+
+            <ul class="nav nav-tabs a1-nav" id="main-tabs">
+              <li class="nav-item" id="t_store_index">
+                <a class="nav-link" href="#">Buy Tickets</a>
+              </li>
+              <li class="nav-item" id="t_store_donate">
+                <a class="nav-link" href="#">Donate</a>
+              </li>
+              <li class="nav-item" id="t_store_subscribe">
+                <a class="nav-link" href="#">Subscribe</a>
+              </li>
+              <li class="nav-item" id="t_customers_show">
+                <a class="nav-link active" href="#">My Tickets</a>
+              </li>
+              <li class="nav-item" id="t_customers_edit">
+                <a class="nav-link" href="#">Billing/Contact</a>
+              </li>
+              <li class="nav-item" id="t_customers_change_password_for">
+                <a class="nav-link" href="#">Change Password</a>
+              </li>
+            </ul>
+
+            <!-- NOTE: .admin_nav (second admin tab row) is not rendered
+                 when viewing as a non-admin patron. -->
+
+          </div><!-- /#themed-nav -->
+
+          <!-- ============================================================
+               STAFF / ADMIN TOOLBAR
+               Empty here because the page is being viewed in patron mode.
+               In admin mode this contains #search_field and #staffButtons.
+               ============================================================ -->
+          <div id="staff-nav">
+          </div><!-- /#staff-nav -->
+
+          <!-- ============================================================
+               MAIN CONTENT AREA
+               .themed       — applied by A1.themeOn() at runtime, which removes
+               .a1-plain and replaces it with .themed. Pre-applied
+               here since there is no JS interaction in the sandbox.
+               #content      — primary styling hook for the page body
+               ============================================================ -->
+          <div class="themed p-3" id="content">
+
+            <!-- Flash / notice messages -->
+            <div id="notices">
+              <div class="alert alert-secondary text-center">
+                Switched to non-admin user view.
+              </div>
+            </div>
+
+            <!-- ============================================================
+                 SUBSCRIPTION VOUCHER SECTION
+                 Each .voucher row represents one show in the season subscription.
+                 The dropdown lets the patron pick a performance date.
+                 .showName        — show title
+                 .showdate        — the <select> for choosing a performance
+                 .special-seating — accessibility needs sub-form (hidden until needed)
+                 .confirm-seats   — submit button to confirm the reservation
+                 ============================================================ -->
+              <h1 class="text-center" id="customer">
+                Terry Calvin's Season Subscription Reservations (2025-2026)
+              </h1>
+
+              <!-- Column header row -->
+              <div class="row text-light bg-dark">
+                <div class="col-1 text-center">#Tix</div>
+                <div class="col-3 text-center">Show</div>
+                <div class="col-4 text-center">Your Reservation</div>
+                <div class="col-2 text-center">Seats</div>
+                <div class="col-2 text-center">Action</div>
+              </div>
+
+              <!-- Subscription voucher row — show 1 -->
+              <div class="voucher" id="voucher_961">
+                <div class="form-row py-1 border-top border-secondary align-items-center">
+                  <div class="col-1 text-center"><span>1</span></div>
+                  <div class="col-3 text-center">Company (subscriber)</div>
+                  <div class="col-4 text-center">
+                    <span class="showName">Company</span><br />
+                    <select name="showdate_id" class="showdate form-control a1-force-fullwidth">
+                      <option value="0">Select...</option>
+                      <option value="1">Friday, Sep 5, 8:00 PM (Not available)</option>
+                      <option value="2">Saturday, Sep 6, 8:00 PM (Not available)</option>
+                      <option value="3">Sunday, Sep 7, 8:00 PM (Not available)</option>
+                      <option value="4">Friday, Sep 12, 8:00 PM (Not available)</option>
+                      <option value="5">Saturday, Sep 13, 8:00 PM (Not available)</option>
+                      <option value="6">Sunday, Sep 14, 8:00 PM (Not available)</option>
+                    </select>
+                    <div class="form-group special-seating py-2 d-none">
+                      <label class="form-control form-control-plaintext form-control-sm a1-force-fullwidth">
+                        Special seating/mobility needs?
+                      </label><br />
+                      <input type="text" class="form-control form-control-sm a1-force-fullwidth"
+                             placeholder="Please describe (wheelchair, no stairs, etc.)" />
+                    </div>
+                  </div>
+                  <div class="col-2 text-center">
+                    <input type="text" value="" readonly class="seat-display a1-passive-text-input" />
+                  </div>
+                  <div class="col-2 text-center">
+                    <button class="confirm-seats btn btn-success" disabled>Confirm</button>
+                  </div>
+                </div>
+              </div><!-- /.voucher #voucher_961 -->
+
+              <!-- Subscription voucher row — show 2 -->
+              <div class="voucher" id="voucher_962">
+                <div class="form-row py-1 border-top border-secondary align-items-center">
+                  <div class="col-1 text-center"><span>1</span></div>
+                  <div class="col-3 text-center">Fiddler on the Roof (subscriber)</div>
+                  <div class="col-4 text-center">
+                    <span class="showName">Fiddler on the Roof</span><br />
+                    <select name="showdate_id" class="showdate form-control a1-force-fullwidth">
+                      <option value="0">Select...</option>
+                      <option value="11">Friday, Oct 3, 8:00 PM (Not available)</option>
+                      <option value="12">Saturday, Oct 4, 8:00 PM (Not available)</option>
+                      <option value="13">Sunday, Oct 5, 8:00 PM (Not available)</option>
+                      <option value="14">Friday, Oct 10, 8:00 PM (Not available)</option>
+                      <option value="15">Saturday, Oct 11, 8:00 PM (Not available)</option>
+                      <option value="16">Sunday, Oct 12, 8:00 PM (Not available)</option>
+                    </select>
+                    <div class="form-group special-seating py-2 d-none">
+                      <label class="form-control form-control-plaintext form-control-sm a1-force-fullwidth">
+                        Special seating/mobility needs?
+                      </label><br />
+                      <input type="text" class="form-control form-control-sm a1-force-fullwidth"
+                             placeholder="Please describe (wheelchair, no stairs, etc.)" />
+                    </div>
+                  </div>
+                  <div class="col-2 text-center">
+                    <input type="text" value="" readonly class="seat-display a1-passive-text-input" />
+                  </div>
+                  <div class="col-2 text-center">
+                    <button class="confirm-seats btn btn-success" disabled>Confirm</button>
+                  </div>
+                </div>
+              </div><!-- /.voucher #voucher_962 -->
+
+              <!-- Subscription voucher row — show 3 -->
+              <div class="voucher" id="voucher_963">
+                <div class="form-row py-1 border-top border-secondary align-items-center">
+                  <div class="col-1 text-center"><span>1</span></div>
+                  <div class="col-3 text-center">West Side Story (subscriber)</div>
+                  <div class="col-4 text-center">
+                    <span class="showName">West Side Story</span><br />
+                    <select name="showdate_id" class="showdate form-control a1-force-fullwidth">
+                      <option value="0">Select...</option>
+                      <option value="23">Saturday, Nov 1, 8:00 PM (Not available)</option>
+                      <option value="24">Sunday, Nov 2, 8:00 PM (Not available)</option>
+                      <option value="25">Friday, Nov 7, 8:00 PM (Not available)</option>
+                      <option value="26">Saturday, Nov 8, 8:00 PM (Not available)</option>
+                      <option value="27">Sunday, Nov 9, 8:00 PM (Not available)</option>
+                    </select>
+                    <div class="form-group special-seating py-2 d-none">
+                      <label class="form-control form-control-plaintext form-control-sm a1-force-fullwidth">
+                        Special seating/mobility needs?
+                      </label><br />
+                      <input type="text" class="form-control form-control-sm a1-force-fullwidth"
+                             placeholder="Please describe (wheelchair, no stairs, etc.)" />
+                    </div>
+                  </div>
+                  <div class="col-2 text-center">
+                    <input type="text" value="" readonly class="seat-display a1-passive-text-input" />
+                  </div>
+                  <div class="col-2 text-center">
+                    <button class="confirm-seats btn btn-success" disabled>Confirm</button>
+                  </div>
+                </div>
+              </div><!-- /.voucher #voucher_963 -->
+
+              <!-- ============================================================
+                   REGULAR TICKETS SECTION
+                   Same .voucher structure, but these rows have a fixed
+                   .showDate rather than a date-picker dropdown, and no
+                   Confirm button (reservation already made).
+                   ============================================================ -->
+              <h1 class="text-center">Terry Calvin's Regular Tickets</h1>
+
+              <!-- Column header row -->
+              <div class="row text-light bg-dark">
+                <div class="col-1 text-center">#Tix</div>
+                <div class="col-3 text-center">Type</div>
+                <div class="col-4 text-center">Your Reservation</div>
+                <div class="col-2 text-center">Seats</div>
+                <div class="col-2 text-center">Action</div>
+              </div>
+
+              <!-- Regular ticket voucher row — already confirmed -->
+              <div class="voucher" id="voucher_538">
+                <div class="form-row border-top border-secondary align-items-center">
+                  <div class="col-1 text-center">2</div>
+                  <div class="col-3 text-center">Student/TBA</div>
+                  <div class="col-4 text-center">
+                    <span class="showName">Fiddler on the Roof</span><br />
+                    <span class="showDate">Saturday, Oct 25, 8:00 PM</span>
+                  </div>
+                  <div class="col-2 text-center">General Admission</div>
+                </div>
+              </div><!-- /.voucher #voucher_538 -->
+
+              <!-- Unconfirmed subscription voucher (no show date yet) -->
+              <div class="voucher" id="voucher_960">
+                <div class="form-row border-top border-secondary align-items-center">
+                  <div class="col-1 text-center">1</div>
+                  <div class="col-3 text-center">Season Subscription</div>
+                  <div class="col-4 text-center"></div>
+                </div>
+              </div><!-- /.voucher #voucher_960 -->
+
+              <!-- Seating chart widget (hidden until a reserved-seating show is selected) -->
+              <div class="d-none" id="seating-charts-wrapper">
+                <div class="legend-container">
+                  <a class="btn btn-outline-danger btn-sm seat-select-cancel" href="#">
+                    Cancel Seat Selection
+                  </a>
+                  <div class="legend"></div>
+                </div>
+                <div class="map-container">
+                  <div class="seatCharts-container" id="seatmap"></div>
+                  <img class="seating-charts-overlay" alt="" />
+                </div>
+              </div>
+
+          </div><!-- /#content -->
+
+          <!-- ============================================================
+               WELCOME / LOGGED-IN USER BAR
+               Shown at the bottom of #page_body.
+               Note: "View as Admin" button appears here because an admin
+               is currently viewing in patron mode.
+               ============================================================ -->
+          <div class="pt-2 px-3" id="welcome_header">
+            <div class="row bg-secondary my-2">
+              <div class="col pull-left">
+                <div class="form-group">
+                  <a class="btn btn-secondary" href="#">Log Out</a>
+                  <label class="col-form-label">Super Administrator</label>
+                </div>
+              </div>
+              <div class="col pull-right">
+                <a class="btn btn-danger float-right" href="#">View as Admin</a>
+              </div>
+            </div>
+          </div><!-- /#welcome_header -->
+
+        </div><!-- /#page_body -->
+      </div><!-- /#inner_wrapper -->
+    </div><!-- /#outer_wrapper -->
+
+    <!-- ============================================================
+         FOOTER  (outside #inner_wrapper — can span full width)
+         ============================================================ -->
+    <div id="footer">
+      <p>
+        Powered by&nbsp;
+        <a href="http://www.audience1st.com" target="_blank">Audience1st</a>
+        &nbsp;&bull;&nbsp;
+        <a href="#">A1-Staging</a>
+      </p>
+    </div>
+  </body>
+</html>

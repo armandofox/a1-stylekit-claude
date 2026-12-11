@@ -1,0 +1,8 @@
+instructions.html - instructions shown to user when they land on artifact home
+guidance.md – your instructions to Claude for Ask Claude requests (sent with every request)
+default.css – the starting stylesheet (downloads as default.css)
+pages/home.html – HTML for the Home tab
+pages/tickets.html – HTML for the Tickets tab (empty until supplied)
+pages/checkout.html – HTML for the Checkout tab (empty until supplied)
+vendor/bootstrap.min.css – Bootstrap 4.3.1, not shown to users
+index.html, app.js – the editor itself; Claude maintains these
